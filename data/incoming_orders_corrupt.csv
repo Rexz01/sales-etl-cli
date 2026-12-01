@@ -1,0 +1,3 @@
+order_id,customer_id,order_date,amount,discount,status
+ORD-3001,CUST-003,2026-10-22,250.00,0.00,COMPLETED
+ORD-3002,CUST-999,2026-10-23,INVALID_AMT,0.00,COMPLETED
