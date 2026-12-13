@@ -6,7 +6,7 @@ from typing import Any, Dict, List
 
 def _format_query_date(iso_date: str) -> str:
     parsed = datetime.strptime(iso_date, "%Y-%m-%d")
-    return parsed.strftime("%d-%m-%Y")
+    return parsed.strftime("%Y-%m-%d")
 
 
 def get_monthly_revenue(db_path: str, start_date: str, end_date: str) -> List[Dict[str, Any]]:

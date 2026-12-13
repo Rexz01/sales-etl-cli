@@ -60,6 +60,13 @@ def seed_database(db_path: str = DB_PATH) -> None:
         orders.append((order_id, cust_id, o_date, amount, discount, status))
 
     cur.executemany("INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?)", orders)
+    cur.execute(""" create index if not EXISTS  idx_orders_status_norm_date on orders(
+status,
+case
+	when instr(order_date ,'/')>0 then
+	SUBSTR(order_date,7,4 )||'-'||SUBSTR(order_date ,4,2)||'-'||SUBSTR(order_date ,1,2)
+	else order_date 
+	end)""")
     conn.commit()
     conn.close()
     print(f"Seeded {len(orders)} orders into {db_path}")

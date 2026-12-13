@@ -17,5 +17,7 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name : Validate backup shell syntax
+        run: bash -n scripts/nightly_backup.sh
       - name: Run unit tests
-        run: pytest tests/unit
+        run: pytest -v

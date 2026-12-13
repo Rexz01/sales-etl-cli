@@ -5,6 +5,12 @@ SELECT
 FROM orders o
 JOIN customers c ON o.customer_id = c.customer_id
 WHERE o.status = 'COMPLETED'
-  AND o.order_date BETWEEN :start_date AND :end_date
-GROUP BY c.region
-ORDER BY net_revenue DESC;
+  AND (
+case
+	when instr(o.order_date ,'/')>0 then
+	SUBSTR(o.order_date,7,4 )||'-'||SUBSTR(o.order_date ,4,2)||'-'||SUBSTR(o.order_date ,1,2)
+	else o.order_date 
+	end)
+  between :start_date and :end_date
+  
+
